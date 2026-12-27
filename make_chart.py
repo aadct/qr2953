@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
-OUT_PNG = "/var/storage/output/qr2953_bench.png"
+OUT_PNG = os.environ.get("OUT_PNG", "")
 LOCAL_OUT = os.path.join(DIST, "qr2953_bench.png")
 
 with open(os.path.join(DIST, "bench_results.json"), "r") as f:
@@ -227,6 +227,8 @@ draw.text(
 )
 
 final = img.resize((1280, 960), Image.LANCZOS)
-final.save(OUT_PNG, optimize=True)
 final.save(LOCAL_OUT, optimize=True)
-print(f"Saved {OUT_PNG} ({os.path.getsize(OUT_PNG)} B)")
+print(f"Saved {LOCAL_OUT} ({os.path.getsize(LOCAL_OUT)} B)")
+if OUT_PNG:
+    final.save(OUT_PNG, optimize=True)
+    print(f"Saved {OUT_PNG} ({os.path.getsize(OUT_PNG)} B)")

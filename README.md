@@ -1,5 +1,12 @@
 # QR2953
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0ea5e9)](https://aadct.github.io/qr2953/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**[▶ Live Interactive Demo (GitHub Pages)](https://aadct.github.io/qr2953/)** — runs completely offline with zero network requests; embeds all 6 compiled `.wasm` engines (`Blood vm_only`, `Blood qrvm gz9`, `Zig + BrkAllocator`, `Rust + dlmalloc`, `Rust static`, `Zig static`), live 64×64 renderer, hex bytecode editor + disassembler, SHA-256 verification, `.wasm` download, and QR v40-L images.
+
+![QR2953 benchmark summary](docs/qr2953_bench.png)
+
 An honest, reproducible WebAssembly size and speed experiment targeting the **2,953-byte** binary capacity limit of a single **QR Code v40-L** (177×177 modules, 8-bit byte mode, ECC L).
 
 Same pure 20-opcode deterministic 32-bit stack VM (`qrvm` + IEEE CRC-32 + 3 built-in visual bytecode presets) compiled to freestanding `wasm32-unknown-unknown` (**0 imports**) in:
@@ -105,13 +112,13 @@ All 13 `qrvm` builds and 4 `vm_only` builds produce bit-for-bit identical output
 ## Reproduce
 
 ```bash
-HOME=/root ./bench.sh
+./bench.sh
 ./make_qr.sh
 node ./build_demo.mjs
 python3 ./make_chart.py
 ```
 
-Open `web/index.html` offline in any desktop or mobile browser (zero network requests): embeds all 6 compiled Wasm engines (`Blood vm_only`, `Blood qrvm gz9`, `Zig + BrkAllocator`, `Rust + dlmalloc`, `Rust static`, `Zig static`), live 64×64 renderer, custom hex bytecode editor + disassembler + opcode reference, SHA-256 copy + `.wasm` download, full size/speed tables, and QR v40-L images.
+Open [`docs/index.html`](docs/index.html) (published via GitHub Pages at [aadct.github.io/qr2953](https://aadct.github.io/qr2953/)) or `web/index.html` offline in any desktop or mobile browser (zero network requests): embeds all 6 compiled Wasm engines (`Blood vm_only`, `Blood qrvm gz9`, `Zig + BrkAllocator`, `Rust + dlmalloc`, `Rust static`, `Zig static`), live 64×64 renderer, custom hex bytecode editor + disassembler + opcode reference, SHA-256 copy + `.wasm` download, full size/speed tables, and QR v40-L images. Set `OUT_PNG=/path/to/file.png` when running `make_chart.py` to also write a copy outside `dist/qr2953_bench.png`.
 
 ## Pre-alpha Notes (Blood `0.0.25`)
 

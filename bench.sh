@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-export HOME="${HOME:-/root}"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 DIST="$ROOT/dist"
-CARGO="${CARGO:-/root/.cargo/bin/cargo}"
+CARGO="${CARGO:-$(command -v cargo || echo "$HOME/.cargo/bin/cargo")}"
+RUSTC="${RUSTC:-$(command -v rustc || echo "$HOME/.cargo/bin/rustc")}"
 mkdir -p "$DIST"
 
 echo "=== Versions ==="
@@ -12,7 +12,7 @@ blood --version
 clang --version | head -n 1
 wasm-ld --version | head -n 1
 wasm-opt --version
-/root/.cargo/bin/rustc --version
+"$RUSTC" --version
 "$CARGO" --version
 zig version
 node -v
