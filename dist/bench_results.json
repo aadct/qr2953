@@ -2,6 +2,7 @@
   "qr_v40_l_binary_limit": 2953,
   "node_version": "v22.22.1",
   "parity_verified": true,
+  "allocator_sanity_verified": true,
   "parity_reference": {
     "preset_count": 3,
     "preset_lens": [
@@ -73,6 +74,7 @@
     {
       "name": "blood_qrvm_oz_flag",
       "group": "qrvm_size",
+      "allocator": "blood_alloc",
       "raw_bytes": 5096,
       "oz_bytes": 4459,
       "raw_gz9_bytes": 2595,
@@ -105,8 +107,44 @@
       "sha256_oz": "456471dcdc80cd9a6dcddc7ffbc67de2f0e240059c977137677c2d2f8c278c22"
     },
     {
+      "name": "blood_qrvm_opts",
+      "group": "qrvm_size",
+      "allocator": "blood_alloc",
+      "raw_bytes": 5102,
+      "oz_bytes": 4455,
+      "raw_gz9_bytes": 2631,
+      "oz_gz9_bytes": 2451,
+      "raw_br11_bytes": 2454,
+      "oz_br11_bytes": 2289,
+      "raw_fits_qr": false,
+      "oz_fits_qr": false,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": 1502,
+      "imports": 0,
+      "exports": 12,
+      "export_names": [
+        "memory",
+        "__wasm_call_ctors",
+        "blood_alloc",
+        "blood_free",
+        "__blood_last_trap_ptr",
+        "crc32",
+        "preset_copy",
+        "preset_count",
+        "preset_len",
+        "render_preset",
+        "render_vm",
+        "vm_exec"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "7d5946962d5252e4453882aca1508efd43756d668d697594940d4f3f58af45e9",
+      "sha256_oz": "615fd18554d982de17d4f71093302cd5b2ed2a0995c2b5f7522a6aaaf00b2d7d"
+    },
+    {
       "name": "blood_qrvm_nosimd",
       "group": "qrvm_size",
+      "allocator": "blood_alloc",
       "raw_bytes": 5126,
       "oz_bytes": 4487,
       "raw_gz9_bytes": 2601,
@@ -139,8 +177,40 @@
       "sha256_oz": "f3520a20b925f56280c89a4a3cafaeabc37dcfd92a84d27d6314511fc68881e0"
     },
     {
+      "name": "blood_qrvm_metadce",
+      "group": "qrvm_metadce",
+      "allocator": "stripped*",
+      "raw_bytes": null,
+      "oz_bytes": 3708,
+      "raw_gz9_bytes": null,
+      "oz_gz9_bytes": 2005,
+      "raw_br11_bytes": null,
+      "oz_br11_bytes": 1858,
+      "raw_fits_qr": null,
+      "oz_fits_qr": false,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": 755,
+      "imports": 0,
+      "exports": 8,
+      "export_names": [
+        "memory",
+        "crc32",
+        "preset_copy",
+        "preset_count",
+        "preset_len",
+        "render_preset",
+        "render_vm",
+        "vm_exec"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": null,
+      "sha256_oz": "3a507e3397416191822ae4624675b8c980ff39e838216dad21dfdd3381e82eb5"
+    },
+    {
       "name": "rust_qrvm_z",
       "group": "qrvm_size",
+      "allocator": "static_8k",
       "raw_bytes": 2071,
       "oz_bytes": 1797,
       "raw_gz9_bytes": 1132,
@@ -172,6 +242,7 @@
     {
       "name": "zig_qrvm_small",
       "group": "qrvm_size",
+      "allocator": "static_8k",
       "raw_bytes": 1850,
       "oz_bytes": 1678,
       "raw_gz9_bytes": 1016,
@@ -202,8 +273,76 @@
       "sha256_oz": "ac1fab406fd9ff3c21a4ec286f45321851a540c7205ee52ddaff28057c4cf9f9"
     },
     {
+      "name": "rust_qrvm_dlmalloc",
+      "group": "qrvm_alloc",
+      "allocator": "dlmalloc",
+      "raw_bytes": 7931,
+      "oz_bytes": 6726,
+      "raw_gz9_bytes": 3391,
+      "oz_gz9_bytes": 3173,
+      "raw_br11_bytes": 3131,
+      "oz_br11_bytes": 2953,
+      "raw_fits_qr": false,
+      "oz_fits_qr": false,
+      "oz_gz9_fits_qr": false,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": 3773,
+      "imports": 0,
+      "exports": 10,
+      "export_names": [
+        "memory",
+        "crc32",
+        "preset_copy",
+        "preset_count",
+        "preset_len",
+        "render_preset",
+        "render_vm",
+        "rust_alloc",
+        "rust_free",
+        "vm_exec"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "b7ab6ffe8c16782961bdc6cb3704173b8752175a9455ec18c10f2c6b86c67bf6",
+      "sha256_oz": "04a15cd283dbaed2841d2900e301672f3cff2d1878167090e6ab2e2236d47d9a"
+    },
+    {
+      "name": "zig_qrvm_wasmalloc",
+      "group": "qrvm_alloc",
+      "allocator": "BrkAllocator",
+      "raw_bytes": 2425,
+      "oz_bytes": 2194,
+      "raw_gz9_bytes": 1284,
+      "oz_gz9_bytes": 1224,
+      "raw_br11_bytes": 1204,
+      "oz_br11_bytes": 1161,
+      "raw_fits_qr": true,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -759,
+      "imports": 0,
+      "exports": 11,
+      "export_names": [
+        "memory",
+        "__stack_pointer",
+        "render_preset",
+        "render_vm",
+        "vm_exec",
+        "crc32",
+        "preset_copy",
+        "preset_len",
+        "preset_count",
+        "zig_free",
+        "zig_alloc"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "2b36a944686226c42350589950134467c30d11092d8307c4ff7f82b18e651823",
+      "sha256_oz": "c6d4e3feb34629beab537ce326740fbe061b058096ebfe086c3b7931cae5c18f"
+    },
+    {
       "name": "blood_qrvm_fast",
       "group": "qrvm_speed",
+      "allocator": "blood_alloc",
       "raw_bytes": 6006,
       "oz_bytes": 5377,
       "raw_gz9_bytes": 2900,
@@ -238,6 +377,7 @@
     {
       "name": "rust_qrvm_fast",
       "group": "qrvm_speed",
+      "allocator": "static_8k",
       "raw_bytes": 2326,
       "oz_bytes": 2109,
       "raw_gz9_bytes": 1201,
@@ -269,17 +409,18 @@
     {
       "name": "zig_qrvm_fast",
       "group": "qrvm_speed",
-      "raw_bytes": 12627,
-      "oz_bytes": 10996,
-      "raw_gz9_bytes": 6357,
-      "oz_gz9_bytes": 5126,
-      "raw_br11_bytes": 5736,
-      "oz_br11_bytes": 4619,
-      "raw_fits_qr": false,
-      "oz_fits_qr": false,
-      "oz_gz9_fits_qr": false,
-      "oz_br11_fits_qr": false,
-      "oz_delta_vs_qr": 8043,
+      "allocator": "static_8k",
+      "raw_bytes": 2216,
+      "oz_bytes": 2128,
+      "raw_gz9_bytes": 1159,
+      "oz_gz9_bytes": 1116,
+      "raw_br11_bytes": 1062,
+      "oz_br11_bytes": 1055,
+      "raw_fits_qr": true,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -825,
       "imports": 0,
       "exports": 10,
       "export_names": [
@@ -295,12 +436,80 @@
         "scratch_ptr"
       ],
       "mem_pages_init": 17,
-      "sha256_raw": "fa4981335cfedd034c989bf3f915cfec77cfebdc7165c5b3f6dc1aa5c9d3f3c1",
-      "sha256_oz": "36792255efc3266d0fc655262fbe03fb81c75baf928493691bf4ea37df684a1c"
+      "sha256_raw": "3f55f41f0cbc510b710b61818db452032835608b40c601d536f7acf4d33bd47d",
+      "sha256_oz": "6606d61d44f6d4611fdfbb806664b3f0c07bca6e5120996ec9b07f9fdc832408"
+    },
+    {
+      "name": "rust_alloc_fast",
+      "group": "qrvm_speed",
+      "allocator": "dlmalloc",
+      "raw_bytes": 11352,
+      "oz_bytes": 10086,
+      "raw_gz9_bytes": 4348,
+      "oz_gz9_bytes": 4169,
+      "raw_br11_bytes": 3781,
+      "oz_br11_bytes": 3592,
+      "raw_fits_qr": false,
+      "oz_fits_qr": false,
+      "oz_gz9_fits_qr": false,
+      "oz_br11_fits_qr": false,
+      "oz_delta_vs_qr": 7133,
+      "imports": 0,
+      "exports": 10,
+      "export_names": [
+        "memory",
+        "crc32",
+        "preset_copy",
+        "preset_count",
+        "preset_len",
+        "render_preset",
+        "render_vm",
+        "rust_alloc",
+        "rust_free",
+        "vm_exec"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "47230ad65a863390376b68cf8eba0f8238b74b33f7c1d4dce8407b4339813f9c",
+      "sha256_oz": "ab056f293714be9444ab446a642b0d454bdae1a86b20edc9a831110a77848cdf"
+    },
+    {
+      "name": "zig_alloc_fast",
+      "group": "qrvm_speed",
+      "allocator": "BrkAllocator",
+      "raw_bytes": 2839,
+      "oz_bytes": 2694,
+      "raw_gz9_bytes": 1438,
+      "oz_gz9_bytes": 1399,
+      "raw_br11_bytes": 1335,
+      "oz_br11_bytes": 1307,
+      "raw_fits_qr": true,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -259,
+      "imports": 0,
+      "exports": 11,
+      "export_names": [
+        "memory",
+        "__stack_pointer",
+        "render_preset",
+        "render_vm",
+        "vm_exec",
+        "crc32",
+        "preset_copy",
+        "preset_len",
+        "preset_count",
+        "zig_free",
+        "zig_alloc"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "fac5ef14d131bce850b5caa52e108bd3b7777be081d43163dac09d33beeb06b4",
+      "sha256_oz": "ec40cd74cffe8992cef70b8491b269050798c3a3195f7d399d2102f10acf9646"
     },
     {
       "name": "blood_vm_only",
       "group": "vm_only",
+      "allocator": "blood_alloc",
       "raw_bytes": 2934,
       "oz_bytes": 2621,
       "raw_gz9_bytes": 1594,
@@ -327,8 +536,34 @@
       "sha256_oz": "3fefa3b65da22fe15c4c860369bd9f286eb73cb1fe506e2aba79acf59840e252"
     },
     {
+      "name": "blood_vm_metadce",
+      "group": "vm_only_metadce",
+      "allocator": "stripped*",
+      "raw_bytes": null,
+      "oz_bytes": 1167,
+      "raw_gz9_bytes": null,
+      "oz_gz9_bytes": 672,
+      "raw_br11_bytes": null,
+      "oz_br11_bytes": 639,
+      "raw_fits_qr": null,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -1786,
+      "imports": 0,
+      "exports": 2,
+      "export_names": [
+        "memory",
+        "vm_exec"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": null,
+      "sha256_oz": "18a2066951dbbc2460ed18d5559a5009ed48bfafda3bc8a54c099afa59bf5559"
+    },
+    {
       "name": "rust_vm_only",
       "group": "vm_only",
+      "allocator": "static_256",
       "raw_bytes": 1034,
       "oz_bytes": 915,
       "raw_gz9_bytes": 575,
@@ -354,6 +589,7 @@
     {
       "name": "zig_vm_only",
       "group": "vm_only",
+      "allocator": "static_256",
       "raw_bytes": 929,
       "oz_bytes": 872,
       "raw_gz9_bytes": 523,
@@ -380,6 +616,7 @@
     {
       "name": "blood_floor",
       "group": "floor",
+      "allocator": "blood_alloc",
       "raw_bytes": 1853,
       "oz_bytes": 1616,
       "raw_gz9_bytes": 1113,
@@ -408,6 +645,7 @@
     {
       "name": "rust_floor",
       "group": "floor",
+      "allocator": "none",
       "raw_bytes": 58,
       "oz_bytes": 58,
       "raw_gz9_bytes": 78,
@@ -432,6 +670,7 @@
     {
       "name": "zig_floor",
       "group": "floor",
+      "allocator": "none",
       "raw_bytes": 94,
       "oz_bytes": 87,
       "raw_gz9_bytes": 106,
@@ -453,243 +692,434 @@
       "mem_pages_init": 16,
       "sha256_raw": "6f624e7f3b9540835de7f25a254fa255c342944dee880a8dd6dafd5d021d9fb0",
       "sha256_oz": "ef1377e6a4609ebff7b8672a2b2862792ac8bd84444a2381ebedf252d6452b5e"
+    },
+    {
+      "name": "rust_dlmalloc_floor",
+      "group": "floor_alloc",
+      "allocator": "dlmalloc",
+      "raw_bytes": 5966,
+      "oz_bytes": 5023,
+      "raw_gz9_bytes": 2407,
+      "oz_gz9_bytes": 2265,
+      "raw_br11_bytes": 2224,
+      "oz_br11_bytes": 2083,
+      "raw_fits_qr": false,
+      "oz_fits_qr": false,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": 2070,
+      "imports": 0,
+      "exports": 4,
+      "export_names": [
+        "memory",
+        "add_one",
+        "rust_alloc",
+        "rust_free"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "39c4171f57a39d403a2253bb4d208d5ef28132cfa82211a12d03b19c67da432b",
+      "sha256_oz": "758fc6a6ec93beae400d3b66b9969849b7cb82ceb5c3715039ef85eefd0fe580"
+    },
+    {
+      "name": "zig_wasmalloc_floor",
+      "group": "floor_alloc",
+      "allocator": "BrkAllocator",
+      "raw_bytes": 705,
+      "oz_bytes": 637,
+      "raw_gz9_bytes": 438,
+      "oz_gz9_bytes": 423,
+      "raw_br11_bytes": 434,
+      "oz_br11_bytes": 397,
+      "raw_fits_qr": true,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -2316,
+      "imports": 0,
+      "exports": 5,
+      "export_names": [
+        "memory",
+        "__stack_pointer",
+        "add_one",
+        "zig_free",
+        "zig_alloc"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "81241672fc5f3cf6f262093243e5ceb2106cf747dcbb3e3bbf00ff9752ff6cad",
+      "sha256_oz": "24e28f97d06081c216cfcd593cc511281a442ed5dd8335b5016aa3162fc5c6c3"
     }
   ],
   "speed_qrvm": {
     "blood_z": {
       "preset0_16f": {
-        "median_ms": 4.611,
-        "p25_ms": 4.36,
-        "p75_ms": 5.351,
-        "min_ms": 4.275,
+        "median_ms": 4.286,
+        "p25_ms": 4.251,
+        "p75_ms": 4.332,
+        "min_ms": 4.195,
         "samples": 25,
         "sink": 0
       },
       "preset1_16f": {
-        "median_ms": 4.52,
-        "p25_ms": 4.415,
-        "p75_ms": 4.697,
-        "min_ms": 4.201,
+        "median_ms": 4.137,
+        "p25_ms": 4.076,
+        "p75_ms": 4.183,
+        "min_ms": 4.045,
         "samples": 25,
         "sink": 0
       },
       "preset2_16f": {
-        "median_ms": 7.147,
-        "p25_ms": 6.891,
-        "p75_ms": 7.711,
-        "min_ms": 6.564,
+        "median_ms": 6.631,
+        "p25_ms": 6.589,
+        "p75_ms": 6.812,
+        "min_ms": 6.458,
         "samples": 25,
         "sink": 0
       },
       "crc32_4k_x200": {
-        "median_ms": 7.424,
-        "p25_ms": 7.385,
-        "p75_ms": 7.477,
-        "min_ms": 7.307,
+        "median_ms": 7.347,
+        "p25_ms": 7.326,
+        "p75_ms": 7.387,
+        "min_ms": 7.303,
         "samples": 25,
         "sink": 0
       }
     },
     "blood_z_raw": {
       "preset0_16f": {
-        "median_ms": 4.251,
-        "p25_ms": 4.172,
-        "p75_ms": 4.344,
-        "min_ms": 4.063,
+        "median_ms": 4.115,
+        "p25_ms": 4.087,
+        "p75_ms": 4.137,
+        "min_ms": 4.048,
         "samples": 25,
         "sink": 0
       },
       "preset1_16f": {
-        "median_ms": 4.095,
-        "p25_ms": 3.975,
-        "p75_ms": 4.158,
-        "min_ms": 3.823,
+        "median_ms": 3.884,
+        "p25_ms": 3.847,
+        "p75_ms": 3.922,
+        "min_ms": 3.796,
         "samples": 25,
         "sink": 0
       },
       "preset2_16f": {
-        "median_ms": 6.384,
-        "p25_ms": 6.292,
-        "p75_ms": 6.521,
-        "min_ms": 6.251,
+        "median_ms": 6.332,
+        "p25_ms": 6.265,
+        "p75_ms": 6.387,
+        "min_ms": 6.205,
         "samples": 25,
         "sink": 0
       },
       "crc32_4k_x200": {
-        "median_ms": 7.329,
-        "p25_ms": 7.32,
+        "median_ms": 7.34,
+        "p25_ms": 7.326,
         "p75_ms": 7.366,
-        "min_ms": 7.281,
+        "min_ms": 7.3,
         "samples": 25,
         "sink": 0
       }
     },
     "rust_z": {
       "preset0_16f": {
-        "median_ms": 3.506,
-        "p25_ms": 3.44,
-        "p75_ms": 3.607,
-        "min_ms": 3.328,
+        "median_ms": 3.316,
+        "p25_ms": 3.261,
+        "p75_ms": 3.357,
+        "min_ms": 3.205,
         "samples": 25,
         "sink": 0
       },
       "preset1_16f": {
-        "median_ms": 3.213,
-        "p25_ms": 3.119,
-        "p75_ms": 3.343,
-        "min_ms": 3.076,
+        "median_ms": 3.099,
+        "p25_ms": 3.066,
+        "p75_ms": 3.123,
+        "min_ms": 3.036,
         "samples": 25,
         "sink": 0
       },
       "preset2_16f": {
-        "median_ms": 5.412,
-        "p25_ms": 5.314,
-        "p75_ms": 5.562,
-        "min_ms": 5.276,
+        "median_ms": 5.356,
+        "p25_ms": 5.253,
+        "p75_ms": 5.442,
+        "min_ms": 5.146,
         "samples": 25,
         "sink": 0
       },
       "crc32_4k_x200": {
-        "median_ms": 7.35,
-        "p25_ms": 7.317,
-        "p75_ms": 7.378,
-        "min_ms": 7.29,
+        "median_ms": 7.366,
+        "p25_ms": 7.333,
+        "p75_ms": 7.391,
+        "min_ms": 7.293,
         "samples": 25,
         "sink": 0
       }
     },
     "zig_small": {
       "preset0_16f": {
-        "median_ms": 3.355,
-        "p25_ms": 3.331,
-        "p75_ms": 3.449,
-        "min_ms": 3.244,
+        "median_ms": 4.099,
+        "p25_ms": 3.38,
+        "p75_ms": 4.395,
+        "min_ms": 3.357,
         "samples": 25,
         "sink": 0
       },
       "preset1_16f": {
-        "median_ms": 3.072,
-        "p25_ms": 3.019,
-        "p75_ms": 3.113,
-        "min_ms": 2.977,
+        "median_ms": 3.414,
+        "p25_ms": 3.241,
+        "p75_ms": 4.23,
+        "min_ms": 3.104,
         "samples": 25,
         "sink": 0
       },
       "preset2_16f": {
-        "median_ms": 5.531,
-        "p25_ms": 5.438,
-        "p75_ms": 5.647,
-        "min_ms": 5.279,
+        "median_ms": 6.187,
+        "p25_ms": 5.913,
+        "p75_ms": 11.687,
+        "min_ms": 5.681,
         "samples": 25,
         "sink": 0
       },
       "crc32_4k_x200": {
-        "median_ms": 7.4,
-        "p25_ms": 7.352,
-        "p75_ms": 7.451,
-        "min_ms": 7.296,
+        "median_ms": 7.438,
+        "p25_ms": 7.394,
+        "p75_ms": 7.499,
+        "min_ms": 7.323,
+        "samples": 25,
+        "sink": 0
+      }
+    },
+    "rust_dlmalloc_z": {
+      "preset0_16f": {
+        "median_ms": 3.497,
+        "p25_ms": 3.398,
+        "p75_ms": 3.558,
+        "min_ms": 3.339,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset1_16f": {
+        "median_ms": 3.089,
+        "p25_ms": 3.043,
+        "p75_ms": 3.152,
+        "min_ms": 2.961,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset2_16f": {
+        "median_ms": 5.512,
+        "p25_ms": 5.407,
+        "p75_ms": 5.624,
+        "min_ms": 5.308,
+        "samples": 25,
+        "sink": 0
+      },
+      "crc32_4k_x200": {
+        "median_ms": 7.376,
+        "p25_ms": 7.362,
+        "p75_ms": 7.4,
+        "min_ms": 7.331,
+        "samples": 25,
+        "sink": 0
+      }
+    },
+    "zig_wasmalloc_s": {
+      "preset0_16f": {
+        "median_ms": 3.493,
+        "p25_ms": 3.457,
+        "p75_ms": 3.691,
+        "min_ms": 3.35,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset1_16f": {
+        "median_ms": 3.14,
+        "p25_ms": 3.101,
+        "p75_ms": 3.201,
+        "min_ms": 3.026,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset2_16f": {
+        "median_ms": 6.003,
+        "p25_ms": 5.774,
+        "p75_ms": 7.534,
+        "min_ms": 5.55,
+        "samples": 25,
+        "sink": 0
+      },
+      "crc32_4k_x200": {
+        "median_ms": 7.371,
+        "p25_ms": 7.35,
+        "p75_ms": 7.391,
+        "min_ms": 7.317,
         "samples": 25,
         "sink": 0
       }
     },
     "blood_fast_raw": {
       "preset0_16f": {
-        "median_ms": 2.807,
-        "p25_ms": 2.75,
-        "p75_ms": 2.874,
-        "min_ms": 2.718,
+        "median_ms": 2.808,
+        "p25_ms": 2.782,
+        "p75_ms": 2.854,
+        "min_ms": 2.741,
         "samples": 25,
         "sink": 0
       },
       "preset1_16f": {
-        "median_ms": 2.69,
-        "p25_ms": 2.672,
-        "p75_ms": 2.706,
-        "min_ms": 2.591,
+        "median_ms": 2.652,
+        "p25_ms": 2.619,
+        "p75_ms": 2.683,
+        "min_ms": 2.577,
         "samples": 25,
         "sink": 0
       },
       "preset2_16f": {
-        "median_ms": 5.037,
-        "p25_ms": 4.992,
-        "p75_ms": 5.12,
-        "min_ms": 4.919,
+        "median_ms": 5.011,
+        "p25_ms": 4.93,
+        "p75_ms": 5.107,
+        "min_ms": 4.847,
         "samples": 25,
         "sink": 0
       },
       "crc32_4k_x200": {
-        "median_ms": 3.117,
-        "p25_ms": 3.096,
-        "p75_ms": 3.172,
-        "min_ms": 3.073,
+        "median_ms": 3.167,
+        "p25_ms": 3.094,
+        "p75_ms": 3.344,
+        "min_ms": 3.065,
         "samples": 25,
         "sink": 0
       }
     },
     "rust_fast_raw": {
       "preset0_16f": {
-        "median_ms": 2.79,
-        "p25_ms": 2.711,
-        "p75_ms": 2.883,
-        "min_ms": 2.613,
+        "median_ms": 2.83,
+        "p25_ms": 2.753,
+        "p75_ms": 2.918,
+        "min_ms": 2.735,
         "samples": 25,
         "sink": 0
       },
       "preset1_16f": {
-        "median_ms": 2.818,
-        "p25_ms": 2.738,
-        "p75_ms": 2.909,
-        "min_ms": 2.633,
+        "median_ms": 2.954,
+        "p25_ms": 2.932,
+        "p75_ms": 2.973,
+        "min_ms": 2.744,
         "samples": 25,
         "sink": 0
       },
       "preset2_16f": {
-        "median_ms": 5.081,
-        "p25_ms": 4.986,
-        "p75_ms": 5.126,
-        "min_ms": 4.834,
+        "median_ms": 5.655,
+        "p25_ms": 5.341,
+        "p75_ms": 5.747,
+        "min_ms": 4.962,
         "samples": 25,
         "sink": 0
       },
       "crc32_4k_x200": {
-        "median_ms": 3.11,
-        "p25_ms": 3.075,
-        "p75_ms": 3.128,
-        "min_ms": 3.028,
+        "median_ms": 3.166,
+        "p25_ms": 3.092,
+        "p75_ms": 3.296,
+        "min_ms": 3.047,
         "samples": 25,
         "sink": 0
       }
     },
     "zig_fast_raw": {
       "preset0_16f": {
-        "median_ms": 2.744,
-        "p25_ms": 2.686,
-        "p75_ms": 2.852,
+        "median_ms": 2.798,
+        "p25_ms": 2.71,
+        "p75_ms": 2.901,
+        "min_ms": 2.633,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset1_16f": {
+        "median_ms": 2.908,
+        "p25_ms": 2.809,
+        "p75_ms": 2.991,
+        "min_ms": 2.735,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset2_16f": {
+        "median_ms": 5.407,
+        "p25_ms": 5.335,
+        "p75_ms": 5.562,
+        "min_ms": 5.195,
+        "samples": 25,
+        "sink": 0
+      },
+      "crc32_4k_x200": {
+        "median_ms": 3.105,
+        "p25_ms": 3.089,
+        "p75_ms": 3.159,
+        "min_ms": 3.073,
+        "samples": 25,
+        "sink": 0
+      }
+    },
+    "rust_dlmalloc_fast": {
+      "preset0_16f": {
+        "median_ms": 3.037,
+        "p25_ms": 2.959,
+        "p75_ms": 3.23,
+        "min_ms": 2.814,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset1_16f": {
+        "median_ms": 2.859,
+        "p25_ms": 2.811,
+        "p75_ms": 2.942,
+        "min_ms": 2.779,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset2_16f": {
+        "median_ms": 5.686,
+        "p25_ms": 5.232,
+        "p75_ms": 5.899,
+        "min_ms": 4.801,
+        "samples": 25,
+        "sink": 0
+      },
+      "crc32_4k_x200": {
+        "median_ms": 3.149,
+        "p25_ms": 3.101,
+        "p75_ms": 3.217,
+        "min_ms": 3.032,
+        "samples": 25,
+        "sink": 0
+      }
+    },
+    "zig_wasmalloc_fast": {
+      "preset0_16f": {
+        "median_ms": 2.938,
+        "p25_ms": 2.898,
+        "p75_ms": 3.024,
         "min_ms": 2.634,
         "samples": 25,
         "sink": 0
       },
       "preset1_16f": {
-        "median_ms": 2.669,
-        "p25_ms": 2.648,
-        "p75_ms": 3.421,
-        "min_ms": 2.528,
+        "median_ms": 2.729,
+        "p25_ms": 2.665,
+        "p75_ms": 2.981,
+        "min_ms": 2.624,
         "samples": 25,
         "sink": 0
       },
       "preset2_16f": {
-        "median_ms": 5.568,
-        "p25_ms": 5.537,
-        "p75_ms": 5.634,
-        "min_ms": 5.478,
+        "median_ms": 5.373,
+        "p25_ms": 5.265,
+        "p75_ms": 5.595,
+        "min_ms": 5.02,
         "samples": 25,
         "sink": 0
       },
       "crc32_4k_x200": {
-        "median_ms": 3.104,
-        "p25_ms": 3.085,
-        "p75_ms": 3.136,
-        "min_ms": 3.069,
+        "median_ms": 3.152,
+        "p25_ms": 3.129,
+        "p75_ms": 3.199,
+        "min_ms": 3.08,
         "samples": 25,
         "sink": 0
       }
@@ -698,30 +1128,40 @@
   "speed_vm_only": {
     "blood_vm_only": {
       "preset2_4f_js_loop": {
-        "median_ms": 1.438,
-        "p25_ms": 1.394,
-        "p75_ms": 1.493,
-        "min_ms": 1.378,
+        "median_ms": 1.478,
+        "p25_ms": 1.434,
+        "p75_ms": 1.55,
+        "min_ms": 1.391,
+        "samples": 25,
+        "sink": 0
+      }
+    },
+    "blood_vm_metadce": {
+      "preset2_4f_js_loop": {
+        "median_ms": 1.5,
+        "p25_ms": 1.486,
+        "p75_ms": 1.649,
+        "min_ms": 1.467,
         "samples": 25,
         "sink": 0
       }
     },
     "rust_vm_only": {
       "preset2_4f_js_loop": {
-        "median_ms": 1.324,
-        "p25_ms": 1.29,
-        "p75_ms": 1.376,
-        "min_ms": 1.246,
+        "median_ms": 1.376,
+        "p25_ms": 1.331,
+        "p75_ms": 1.423,
+        "min_ms": 1.273,
         "samples": 25,
         "sink": 0
       }
     },
     "zig_vm_only": {
       "preset2_4f_js_loop": {
-        "median_ms": 1.431,
-        "p25_ms": 1.391,
-        "p75_ms": 1.552,
-        "min_ms": 1.324,
+        "median_ms": 1.406,
+        "p25_ms": 1.384,
+        "p75_ms": 1.455,
+        "min_ms": 1.305,
         "samples": 25,
         "sink": 0
       }

@@ -1,6 +1,8 @@
 .venv/
 rust/target/
 rust/target_fast/
+rust_alloc/target/
+rust_alloc/target_fast/
 vm_only/rust/target/
 .blood/
 __pycache__/

@@ -14,6 +14,7 @@ fi
 declare -a SPECS=(
     "qr2953_blood_vm|vm_only_blood.oz.wasm|raw"
     "qr2953_blood_full_gz|qrvm_blood.oz.wasm.gz|gzip"
+    "qr2953_zig_alloc|qrvm_zig_alloc.oz.wasm|raw"
     "qr2953_rust_full|qrvm_rust.oz.wasm|raw"
     "qr2953_zig_full|qrvm_zig.oz.wasm|raw"
 )
@@ -41,6 +42,7 @@ dist, qr_dir = sys.argv[1], sys.argv[2]
 specs = [
     ("qr2953_blood_vm", "vm_only_blood.oz.wasm", "vm_only_blood.oz.wasm", "raw"),
     ("qr2953_blood_full_gz", "qrvm_blood.oz.wasm.gz", "qrvm_blood.oz.wasm", "gzip-9"),
+    ("qr2953_zig_alloc", "qrvm_zig_alloc.oz.wasm", "qrvm_zig_alloc.oz.wasm", "raw"),
     ("qr2953_rust_full", "qrvm_rust.oz.wasm", "qrvm_rust.oz.wasm", "raw"),
     ("qr2953_zig_full", "qrvm_zig.oz.wasm", "qrvm_zig.oz.wasm", "raw"),
 ]
@@ -76,7 +78,7 @@ const inst = new WebAssembly.Instance(mod, {{}});
 if (inst.exports.__wasm_call_ctors) inst.exports.__wasm_call_ctors();
 const e = inst.exports;
 const mem = () => new Uint8Array(e.memory.buffer);
-const alloc = (n) => e.blood_alloc ? (e.blood_alloc(n, 16) >>> 0) : (e.scratch_ptr() >>> 0);
+const alloc = (n) => e.blood_alloc ? (e.blood_alloc(n, 16) >>> 0) : (e.zig_alloc ? (e.zig_alloc(n, 16) >>> 0) : (e.rust_alloc ? (e.rust_alloc(n, 16) >>> 0) : (e.scratch_ptr() >>> 0)));
 const p = alloc(4096);
 if (e.render_preset) {{
   const c0 = (e.render_preset(0, 0, 64, p, 4096) >>> 0).toString(16).padStart(8, '0').toUpperCase();

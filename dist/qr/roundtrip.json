@@ -46,6 +46,30 @@
     }
   },
   {
+    "label": "qr2953_zig_alloc",
+    "encoding": "raw",
+    "qr_version": "40-L (177x177 modules, binary 8-bit)",
+    "qr_payload_bytes": 2194,
+    "qr_headroom_bytes": 759,
+    "wasm_bytes": 2194,
+    "png_size_px": [
+      1110,
+      1110
+    ],
+    "png_bytes": 8212,
+    "sha256_payload": "c6d4e3feb34629beab537ce326740fbe061b058096ebfe086c3b7931cae5c18f",
+    "sha256_decoded_payload": "c6d4e3feb34629beab537ce326740fbe061b058096ebfe086c3b7931cae5c18f",
+    "sha256_wasm": "c6d4e3feb34629beab537ce326740fbe061b058096ebfe086c3b7931cae5c18f",
+    "sha256_decoded_wasm": "c6d4e3feb34629beab537ce326740fbe061b058096ebfe086c3b7931cae5c18f",
+    "roundtrip_ok": true,
+    "node_exec": {
+      "mode": "qrvm",
+      "p0_crc": "CAB4B022",
+      "p1_crc": "48A83DFA",
+      "p2_crc": "BBCD9335"
+    }
+  },
+  {
     "label": "qr2953_rust_full",
     "encoding": "raw",
     "qr_version": "40-L (177x177 modules, binary 8-bit)",

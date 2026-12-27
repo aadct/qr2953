@@ -51,33 +51,41 @@ function loadWasm(filePath) {
   return { filePath, bytes, mod, inst, e: inst.exports, imports, exportsInfo, pages };
 }
 
-function alloc(m, n) {
-  if (m.e.blood_alloc) return m.e.blood_alloc(n, 16) >>> 0;
-  return m.e.scratch_ptr() >>> 0;
+function hasHeapAlloc(m) {
+  return !!(m.e.blood_alloc || m.e.rust_alloc || m.e.zig_alloc);
+}
+
+function alloc(m, n, align = 16) {
+  if (m.e.blood_alloc) return m.e.blood_alloc(n, align) >>> 0;
+  if (m.e.rust_alloc) return m.e.rust_alloc(n, align) >>> 0;
+  if (m.e.zig_alloc) return m.e.zig_alloc(n, align) >>> 0;
+  if (m.e.scratch_ptr) return m.e.scratch_ptr() >>> 0;
+  return 1024; // Only for wasm-metadce export-stripped test modules
 }
 
 function free(m, ptr, n) {
   if (m.e.blood_free) m.e.blood_free(ptr, n);
+  else if (m.e.rust_free) m.e.rust_free(ptr, n);
+  else if (m.e.zig_free) m.e.zig_free(ptr, n);
 }
 
-function inspectSizes(name, group, rawName, ozName) {
-  const rawBuf = fs.readFileSync(path.join(DIST, rawName));
+function inspectSizes(name, group, allocatorKind, rawName, ozName) {
+  const rawBuf = rawName ? fs.readFileSync(path.join(DIST, rawName)) : null;
   const ozBuf = fs.readFileSync(path.join(DIST, ozName));
-  const rawGz = gz9(rawBuf);
   const ozGz = gz9(ozBuf);
-  const rawBr = br11(rawBuf);
   const ozBr = br11(ozBuf);
   const m = loadWasm(path.join(DIST, ozName));
   return {
     name,
     group,
-    raw_bytes: rawBuf.length,
+    allocator: allocatorKind,
+    raw_bytes: rawBuf ? rawBuf.length : null,
     oz_bytes: ozBuf.length,
-    raw_gz9_bytes: rawGz.length,
+    raw_gz9_bytes: rawBuf ? gz9(rawBuf).length : null,
     oz_gz9_bytes: ozGz.length,
-    raw_br11_bytes: rawBr.length,
+    raw_br11_bytes: rawBuf ? br11(rawBuf).length : null,
     oz_br11_bytes: ozBr.length,
-    raw_fits_qr: rawBuf.length <= QR_LIMIT,
+    raw_fits_qr: rawBuf ? rawBuf.length <= QR_LIMIT : null,
     oz_fits_qr: ozBuf.length <= QR_LIMIT,
     oz_gz9_fits_qr: ozGz.length <= QR_LIMIT,
     oz_br11_fits_qr: ozBr.length <= QR_LIMIT,
@@ -86,9 +94,37 @@ function inspectSizes(name, group, rawName, ozName) {
     exports: m.exportsInfo.length,
     export_names: m.exportsInfo.map((x) => x.name),
     mem_pages_init: m.pages,
-    sha256_raw: sha256(rawBuf),
+    sha256_raw: rawBuf ? sha256(rawBuf) : null,
     sha256_oz: sha256(ozBuf),
   };
+}
+
+function verifyAllocatorSanity(filePath) {
+  const m = loadWasm(filePath);
+  if (!hasHeapAlloc(m)) return;
+  const mem = () => new Uint8Array(m.e.memory.buffer);
+  const p1 = alloc(m, 4096, 16);
+  const p2 = alloc(m, 64, 32);
+  if (!p1 || !p2) throw new Error(`Alloc returned null in ${filePath}`);
+  if (p1 % 16 !== 0 || p2 % 32 !== 0) {
+    throw new Error(`Alignment failed in ${filePath}: p1=${p1}, p2=${p2}`);
+  }
+  const overlaps = p1 < p2 + 64 && p2 < p1 + 4096;
+  if (overlaps) throw new Error(`Overlap in ${filePath}: p1=${p1}, p2=${p2}`);
+  mem()[p1] = 0x5a;
+  mem()[p1 + 4095] = 0xa5;
+  mem()[p2] = 0x33;
+  mem()[p2 + 63] = 0xcc;
+  if (mem()[p1] !== 0x5a || mem()[p1 + 4095] !== 0xa5 || mem()[p2] !== 0x33 || mem()[p2 + 63] !== 0xcc) {
+    throw new Error(`Memory integrity failed in ${filePath}`);
+  }
+  free(m, p2, 64);
+  free(m, p1, 4096);
+  const p3 = alloc(m, 4096, 16);
+  if (!p3 || p3 % 16 !== 0) throw new Error(`Re-alloc failed in ${filePath}`);
+  mem()[p3] = 0x77;
+  if (mem()[p3] !== 0x77) throw new Error(`Re-alloc write failed in ${filePath}`);
+  free(m, p3, 4096);
 }
 
 function verifyQrvm(m) {
@@ -114,11 +150,10 @@ function verifyQrvm(m) {
       out.renders.push({ id, f, crc: c });
     }
   }
-  const cp = alloc(m, 64);
-  const op = cp === p ? p + 4096 : p;
+  const cp = hasHeapAlloc(m) ? alloc(m, 64) : p + 4096;
   const custom = Uint8Array.from([0x04,0x00,0x04,0x01,0x09,0x04,0x02,0x06,0x01,0x01,0x0C,0x00]);
   mem().set(custom, cp);
-  out.custom_crc = (m.e.render_vm(cp, custom.length, 5, 64, 128, op, 4096) >>> 0)
+  out.custom_crc = (m.e.render_vm(cp, custom.length, 5, 64, 128, p, 4096) >>> 0)
     .toString(16)
     .padStart(8, '0')
     .toUpperCase();
@@ -140,16 +175,16 @@ function verifyQrvm(m) {
   const inf = Uint8Array.from([0x13, 0x00]);
   mem().set(inf, cp);
   out.inf_loop_budget = m.e.vm_exec(cp, inf.length, 0, 0, 0, 50) >>> 0;
-  if (cp !== p) free(m, cp, 64);
+  if (hasHeapAlloc(m)) free(m, cp, 64);
   free(m, p, 4096);
   return out;
 }
 
-function benchQrvm(ozFile) {
-  const m = loadWasm(path.join(DIST, ozFile));
+function benchQrvm(fileName) {
+  const m = loadWasm(path.join(DIST, fileName));
   const mem = () => new Uint8Array(m.e.memory.buffer);
   const outPtr = alloc(m, 4096);
-  const crcPtr = m.e.blood_alloc ? alloc(m, 4096) : outPtr + 4096;
+  const crcPtr = hasHeapAlloc(m) ? alloc(m, 4096) : outPtr + 4096;
   const crcBuf = new Uint8Array(4096);
   for (let i = 0; i < crcBuf.length; i++) crcBuf[i] = (i * 37 + 13) & 0xff;
   mem().set(crcBuf, crcPtr);
@@ -175,7 +210,7 @@ function benchQrvm(ozFile) {
     return acc;
   });
 
-  if (m.e.blood_free) free(m, crcPtr, 4096);
+  if (hasHeapAlloc(m)) free(m, crcPtr, 4096);
   free(m, outPtr, 4096);
   return {
     preset0_16f: preset0,
@@ -217,32 +252,63 @@ function benchVmOnly(ozFile) {
 }
 
 const sizeSpecs = [
-  ['blood_qrvm_oz_flag', 'qrvm_size', 'qrvm_blood.raw.wasm', 'qrvm_blood.oz.wasm'],
-  ['blood_qrvm_nosimd', 'qrvm_size', 'qrvm_blood_nosimd.raw.wasm', 'qrvm_blood_nosimd.oz.wasm'],
-  ['rust_qrvm_z', 'qrvm_size', 'qrvm_rust.raw.wasm', 'qrvm_rust.oz.wasm'],
-  ['zig_qrvm_small', 'qrvm_size', 'qrvm_zig.raw.wasm', 'qrvm_zig.oz.wasm'],
-  ['blood_qrvm_fast', 'qrvm_speed', 'qrvm_blood_fast.raw.wasm', 'qrvm_blood_fast.oz.wasm'],
-  ['rust_qrvm_fast', 'qrvm_speed', 'qrvm_rust_fast.raw.wasm', 'qrvm_rust_fast.oz.wasm'],
-  ['zig_qrvm_fast', 'qrvm_speed', 'qrvm_zig_fast.raw.wasm', 'qrvm_zig_fast.oz.wasm'],
-  ['blood_vm_only', 'vm_only', 'vm_only_blood.raw.wasm', 'vm_only_blood.oz.wasm'],
-  ['rust_vm_only', 'vm_only', 'vm_only_rust.raw.wasm', 'vm_only_rust.oz.wasm'],
-  ['zig_vm_only', 'vm_only', 'vm_only_zig.raw.wasm', 'vm_only_zig.oz.wasm'],
-  ['blood_floor', 'floor', 'floor_blood.raw.wasm', 'floor_blood.oz.wasm'],
-  ['rust_floor', 'floor', 'floor_rust.raw.wasm', 'floor_rust.oz.wasm'],
-  ['zig_floor', 'floor', 'floor_zig.raw.wasm', 'floor_zig.oz.wasm'],
+  // Full 7-export qrvm (size mode): stock Blood vs static-scratch Rust/Zig vs allocator Rust/Zig
+  ['blood_qrvm_oz_flag', 'qrvm_size', 'blood_alloc', 'qrvm_blood.raw.wasm', 'qrvm_blood.oz.wasm'],
+  ['blood_qrvm_opts', 'qrvm_size', 'blood_alloc', 'qrvm_blood_opts.raw.wasm', 'qrvm_blood_opts.oz.wasm'],
+  ['blood_qrvm_nosimd', 'qrvm_size', 'blood_alloc', 'qrvm_blood_nosimd.raw.wasm', 'qrvm_blood_nosimd.oz.wasm'],
+  ['blood_qrvm_metadce', 'qrvm_metadce', 'stripped*', null, 'qrvm_blood_metadce.oz.wasm'],
+  ['rust_qrvm_z', 'qrvm_size', 'static_8k', 'qrvm_rust.raw.wasm', 'qrvm_rust.oz.wasm'],
+  ['zig_qrvm_small', 'qrvm_size', 'static_8k', 'qrvm_zig.raw.wasm', 'qrvm_zig.oz.wasm'],
+  ['rust_qrvm_dlmalloc', 'qrvm_alloc', 'dlmalloc', 'qrvm_rust_alloc.raw.wasm', 'qrvm_rust_alloc.oz.wasm'],
+  ['zig_qrvm_wasmalloc', 'qrvm_alloc', 'BrkAllocator', 'qrvm_zig_alloc.raw.wasm', 'qrvm_zig_alloc.oz.wasm'],
+  // Speed mode
+  ['blood_qrvm_fast', 'qrvm_speed', 'blood_alloc', 'qrvm_blood_fast.raw.wasm', 'qrvm_blood_fast.oz.wasm'],
+  ['rust_qrvm_fast', 'qrvm_speed', 'static_8k', 'qrvm_rust_fast.raw.wasm', 'qrvm_rust_fast.oz.wasm'],
+  ['zig_qrvm_fast', 'qrvm_speed', 'static_8k', 'qrvm_zig_fast.raw.wasm', 'qrvm_zig_fast.oz.wasm'],
+  ['rust_alloc_fast', 'qrvm_speed', 'dlmalloc', 'qrvm_rust_alloc_fast.raw.wasm', 'qrvm_rust_alloc_fast.oz.wasm'],
+  ['zig_alloc_fast', 'qrvm_speed', 'BrkAllocator', 'qrvm_zig_alloc_fast.raw.wasm', 'qrvm_zig_alloc_fast.oz.wasm'],
+  // Single-export vm_only
+  ['blood_vm_only', 'vm_only', 'blood_alloc', 'vm_only_blood.raw.wasm', 'vm_only_blood.oz.wasm'],
+  ['blood_vm_metadce', 'vm_only_metadce', 'stripped*', null, 'vm_only_blood_metadce.oz.wasm'],
+  ['rust_vm_only', 'vm_only', 'static_256', 'vm_only_rust.raw.wasm', 'vm_only_rust.oz.wasm'],
+  ['zig_vm_only', 'vm_only', 'static_256', 'vm_only_zig.raw.wasm', 'vm_only_zig.oz.wasm'],
+  // Runtime floors (add_one)
+  ['blood_floor', 'floor', 'blood_alloc', 'floor_blood.raw.wasm', 'floor_blood.oz.wasm'],
+  ['rust_floor', 'floor', 'none', 'floor_rust.raw.wasm', 'floor_rust.oz.wasm'],
+  ['zig_floor', 'floor', 'none', 'floor_zig.raw.wasm', 'floor_zig.oz.wasm'],
+  ['rust_dlmalloc_floor', 'floor_alloc', 'dlmalloc', 'floor_rust_alloc.raw.wasm', 'floor_rust_alloc.oz.wasm'],
+  ['zig_wasmalloc_floor', 'floor_alloc', 'BrkAllocator', 'floor_zig_alloc.raw.wasm', 'floor_zig_alloc.oz.wasm'],
 ];
 
 const sizes = sizeSpecs.map((s) => inspectSizes(...s));
 
-// Parity check across all qrvm modules (size + speed)
+// Verify real allocator soundness (alloc/align/non-overlap/free/reuse)
+for (const f of [
+  'qrvm_blood.oz.wasm',
+  'qrvm_rust_alloc.oz.wasm',
+  'qrvm_zig_alloc.oz.wasm',
+  'floor_blood.oz.wasm',
+  'floor_rust_alloc.oz.wasm',
+  'floor_zig_alloc.oz.wasm',
+]) {
+  verifyAllocatorSanity(path.join(DIST, f));
+}
+
+// Parity check across all qrvm modules (including allocator + metadce variants)
 const qrvmOzFiles = [
   'qrvm_blood.oz.wasm',
+  'qrvm_blood_opts.oz.wasm',
   'qrvm_blood_nosimd.oz.wasm',
+  'qrvm_blood_metadce.oz.wasm',
   'qrvm_rust.oz.wasm',
   'qrvm_zig.oz.wasm',
+  'qrvm_rust_alloc.oz.wasm',
+  'qrvm_zig_alloc.oz.wasm',
   'qrvm_blood_fast.oz.wasm',
   'qrvm_rust_fast.oz.wasm',
   'qrvm_zig_fast.oz.wasm',
+  'qrvm_rust_alloc_fast.oz.wasm',
+  'qrvm_zig_alloc_fast.oz.wasm',
 ];
 const refParity = verifyQrvm(loadWasm(path.join(DIST, qrvmOzFiles[0])));
 const refStr = JSON.stringify(refParity);
@@ -257,13 +323,16 @@ for (const [label, file] of [
   ['blood_z_raw', 'qrvm_blood.raw.wasm'],
   ['rust_z', 'qrvm_rust.oz.wasm'],
   ['zig_small', 'qrvm_zig.oz.wasm'],
+  ['rust_dlmalloc_z', 'qrvm_rust_alloc.oz.wasm'],
+  ['zig_wasmalloc_s', 'qrvm_zig_alloc.oz.wasm'],
   ['blood_fast_raw', 'qrvm_blood_fast.raw.wasm'],
   ['rust_fast_raw', 'qrvm_rust_fast.raw.wasm'],
   ['zig_fast_raw', 'qrvm_zig_fast.raw.wasm'],
+  ['rust_dlmalloc_fast', 'qrvm_rust_alloc_fast.raw.wasm'],
+  ['zig_wasmalloc_fast', 'qrvm_zig_alloc_fast.raw.wasm'],
 ]) {
   speedQrvm[label] = benchQrvm(file);
 }
-// Verify identical benchmark sinks across all qrvm builds
 const refSinks = Object.fromEntries(Object.entries(speedQrvm.blood_z).map(([k, v]) => [k, v.sink]));
 for (const [label, data] of Object.entries(speedQrvm)) {
   for (const [k, v] of Object.entries(data)) {
@@ -274,6 +343,7 @@ for (const [label, data] of Object.entries(speedQrvm)) {
 const speedVmOnly = {};
 for (const [label, file] of [
   ['blood_vm_only', 'vm_only_blood.oz.wasm'],
+  ['blood_vm_metadce', 'vm_only_blood_metadce.oz.wasm'],
   ['rust_vm_only', 'vm_only_rust.oz.wasm'],
   ['zig_vm_only', 'vm_only_zig.oz.wasm'],
 ]) {
@@ -296,6 +366,7 @@ const report = {
   qr_v40_l_binary_limit: QR_LIMIT,
   node_version: process.version,
   parity_verified: true,
+  allocator_sanity_verified: true,
   parity_reference: refParity,
   sizes,
   speed_qrvm: speedQrvm,
@@ -305,33 +376,31 @@ fs.writeFileSync(path.join(DIST, 'bench_results.json'), JSON.stringify(report, n
 
 console.log('\n=== SIZES (bytes; QR v40-L binary limit = 2953 B) ===');
 console.log(
-  'name'.padEnd(20),
+  'name'.padEnd(21),
+  'alloc'.padEnd(13),
   'raw'.padStart(6),
   'oz'.padStart(6),
   'gz9(oz)'.padStart(8),
   'br11(oz)'.padStart(9),
-  'imp'.padStart(4),
-  'exp'.padStart(4),
-  'raw<=2953'.padStart(10),
+  'i/e'.padStart(5),
   'oz<=2953'.padStart(9),
 );
 for (const s of sizes) {
   console.log(
-    s.name.padEnd(20),
-    String(s.raw_bytes).padStart(6),
+    s.name.padEnd(21),
+    s.allocator.padEnd(13),
+    (s.raw_bytes === null ? '-' : String(s.raw_bytes)).padStart(6),
     String(s.oz_bytes).padStart(6),
     String(s.oz_gz9_bytes).padStart(8),
     String(s.oz_br11_bytes).padStart(9),
-    String(s.imports).padStart(4),
-    String(s.exports).padStart(4),
-    String(s.raw_fits_qr ? 'YES' : 'NO').padStart(10),
+    `${s.imports}/${s.exports}`.padStart(5),
     String(s.oz_fits_qr ? 'YES' : 'NO').padStart(9),
   );
 }
 
 console.log('\n=== SPEED: qrvm (median ms, warmup=5, runs=25; lower is faster) ===');
 console.log(
-  'variant'.padEnd(16),
+  'variant'.padEnd(19),
   'p0_16f'.padStart(9),
   'p1_16f'.padStart(9),
   'p2_16f'.padStart(9),
@@ -339,7 +408,7 @@ console.log(
 );
 for (const [k, v] of Object.entries(speedQrvm)) {
   console.log(
-    k.padEnd(16),
+    k.padEnd(19),
     v.preset0_16f.median_ms.toFixed(3).padStart(9),
     v.preset1_16f.median_ms.toFixed(3).padStart(9),
     v.preset2_16f.median_ms.toFixed(3).padStart(9),
@@ -349,6 +418,6 @@ for (const [k, v] of Object.entries(speedQrvm)) {
 
 console.log('\n=== SPEED: vm_only (16,384 JS->Wasm calls, median ms) ===');
 for (const [k, v] of Object.entries(speedVmOnly)) {
-  console.log(k.padEnd(16), v.preset2_4f_js_loop.median_ms.toFixed(3).padStart(9), 'ms');
+  console.log(k.padEnd(19), v.preset2_4f_js_loop.median_ms.toFixed(3).padStart(9), 'ms');
 }
-console.log('\nAll parity checks & sinks verified identical. Wrote dist/bench_results.json');
+console.log('\nAll parity, allocator sanity & sink checks verified identical. Wrote dist/bench_results.json');
