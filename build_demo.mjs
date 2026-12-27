@@ -185,6 +185,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23080b10'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%2338bdf8'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%2322c55e'/%3E%3Crect x='2' y='9' width='5' height='5' fill='%23f59e0b'/%3E%3Crect x='9' y='9' width='5' height='5' fill='%23ef4444'/%3E%3C/svg%3E"/>
 <title>QR2953 — Blood 0.0.25 vs Rust 1.101 vs Zig 0.17.1 (Wasm)</title>
 <style>
   :root {
@@ -206,11 +207,12 @@ const html = `<!doctype html>
     color: var(--fg);
     line-height: 1.45;
   }
-  main { max-width: 1020px; margin: 0 auto; padding: 16px 12px 48px; }
+  main { width: 100%; max-width: 1020px; margin: 0 auto; padding: 16px 12px 48px; }
   header { margin-bottom: 14px; }
   h1 { margin: 0 0 6px; font-size: clamp(1.3rem, 4vw, 1.9rem); letter-spacing: -0.02em; }
   h2 { margin: 0 0 10px; font-size: 1.02rem; color: #f8fafc; }
-  p { margin: 0 0 10px; color: var(--muted); font-size: 0.91rem; }
+  p { margin: 0 0 10px; color: var(--muted); font-size: 0.91rem; overflow-wrap: anywhere; }
+  p code, .note code, #hash-line { overflow-wrap: anywhere; }
   .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .pill {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -221,8 +223,9 @@ const html = `<!doctype html>
     background: #131a24;
     color: #cbd5e1;
   }
-  .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
-  @media (min-width: 800px) { .grid-2 { grid-template-columns: 320px 1fr; align-items: start; } }
+  .grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 800px) { .grid-2 { grid-template-columns: 320px minmax(0, 1fr); align-items: start; } }
+  .grid > *, .card { min-width: 0; max-width: 100%; }
   .card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -242,6 +245,7 @@ const html = `<!doctype html>
   }
   .row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
   button, select {
+    max-width: 100%;
     background: #17202c;
     color: var(--fg);
     border: 1px solid #2c3b50;
@@ -250,6 +254,7 @@ const html = `<!doctype html>
     font-size: 0.78rem;
     cursor: pointer;
     font-family: inherit;
+    text-align: left;
   }
   button.active, button.primary { background: #0c4a6e; border-color: var(--accent); color: #e0f2fe; }
   button:hover { border-color: #64748b; }
@@ -268,8 +273,10 @@ const html = `<!doctype html>
   pre.disasm {
     margin: 6px 0 0;
     padding: 8px;
+    max-width: 100%;
     max-height: 150px;
     overflow: auto;
+    overflow-x: auto;
     background: #090d14;
     border: 1px solid #1e293b;
     border-radius: 8px;
@@ -298,7 +305,7 @@ const html = `<!doctype html>
     border-radius: 10px;
     image-rendering: pixelated;
   }
-  .table-wrap { overflow-x: auto; }
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
   th, td { padding: 6px 7px; border-bottom: 1px solid #1e293b; text-align: left; white-space: nowrap; }
   th { color: #94a3b8; font-weight: 600; font-size: 0.73rem; }
@@ -309,7 +316,7 @@ const html = `<!doctype html>
   td.badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.71rem; font-weight: 700; text-align: center; }
   td.badge.ok { color: #86efac; }
   td.badge.no { color: #fca5a5; }
-  svg { width: 100%; height: auto; display: block; }
+  svg { width: 100%; max-width: 100%; height: auto; display: block; }
   .note { font-size: 0.78rem; color: #cbd5e1; background: #131b26; border-left: 3px solid var(--warn); padding: 8px 10px; border-radius: 6px; margin-top: 8px; }
   .ok-text { color: #86efac; }
   .bad-text { color: #fca5a5; }
