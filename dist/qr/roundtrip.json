@@ -1,0 +1,96 @@
+[
+  {
+    "label": "qr2953_blood_vm",
+    "encoding": "raw",
+    "qr_version": "40-L (177x177 modules, binary 8-bit)",
+    "qr_payload_bytes": 2621,
+    "qr_headroom_bytes": 332,
+    "wasm_bytes": 2621,
+    "png_size_px": [
+      1110,
+      1110
+    ],
+    "png_bytes": 8121,
+    "sha256_payload": "3fefa3b65da22fe15c4c860369bd9f286eb73cb1fe506e2aba79acf59840e252",
+    "sha256_decoded_payload": "3fefa3b65da22fe15c4c860369bd9f286eb73cb1fe506e2aba79acf59840e252",
+    "sha256_wasm": "3fefa3b65da22fe15c4c860369bd9f286eb73cb1fe506e2aba79acf59840e252",
+    "sha256_decoded_wasm": "3fefa3b65da22fe15c4c860369bd9f286eb73cb1fe506e2aba79acf59840e252",
+    "roundtrip_ok": true,
+    "node_exec": {
+      "mode": "vm_only",
+      "loop_sum_1_to_5": 15
+    }
+  },
+  {
+    "label": "qr2953_blood_full_gz",
+    "encoding": "gzip-9",
+    "qr_version": "40-L (177x177 modules, binary 8-bit)",
+    "qr_payload_bytes": 2433,
+    "qr_headroom_bytes": 520,
+    "wasm_bytes": 4459,
+    "png_size_px": [
+      1110,
+      1110
+    ],
+    "png_bytes": 8607,
+    "sha256_payload": "ffaf8df5d917e96f1314703b258809cbf7dfc9c25946d77fd2c83f3a24687e01",
+    "sha256_decoded_payload": "ffaf8df5d917e96f1314703b258809cbf7dfc9c25946d77fd2c83f3a24687e01",
+    "sha256_wasm": "456471dcdc80cd9a6dcddc7ffbc67de2f0e240059c977137677c2d2f8c278c22",
+    "sha256_decoded_wasm": "456471dcdc80cd9a6dcddc7ffbc67de2f0e240059c977137677c2d2f8c278c22",
+    "roundtrip_ok": true,
+    "node_exec": {
+      "mode": "qrvm",
+      "p0_crc": "CAB4B022",
+      "p1_crc": "48A83DFA",
+      "p2_crc": "BBCD9335"
+    }
+  },
+  {
+    "label": "qr2953_rust_full",
+    "encoding": "raw",
+    "qr_version": "40-L (177x177 modules, binary 8-bit)",
+    "qr_payload_bytes": 1797,
+    "qr_headroom_bytes": 1156,
+    "wasm_bytes": 1797,
+    "png_size_px": [
+      1110,
+      1110
+    ],
+    "png_bytes": 8268,
+    "sha256_payload": "a4379b161b5ede76350149b6d0b2e98ab39a73bba221a2b252432dacc5decd42",
+    "sha256_decoded_payload": "a4379b161b5ede76350149b6d0b2e98ab39a73bba221a2b252432dacc5decd42",
+    "sha256_wasm": "a4379b161b5ede76350149b6d0b2e98ab39a73bba221a2b252432dacc5decd42",
+    "sha256_decoded_wasm": "a4379b161b5ede76350149b6d0b2e98ab39a73bba221a2b252432dacc5decd42",
+    "roundtrip_ok": true,
+    "node_exec": {
+      "mode": "qrvm",
+      "p0_crc": "CAB4B022",
+      "p1_crc": "48A83DFA",
+      "p2_crc": "BBCD9335"
+    }
+  },
+  {
+    "label": "qr2953_zig_full",
+    "encoding": "raw",
+    "qr_version": "40-L (177x177 modules, binary 8-bit)",
+    "qr_payload_bytes": 1678,
+    "qr_headroom_bytes": 1275,
+    "wasm_bytes": 1678,
+    "png_size_px": [
+      1110,
+      1110
+    ],
+    "png_bytes": 8325,
+    "sha256_payload": "ac1fab406fd9ff3c21a4ec286f45321851a540c7205ee52ddaff28057c4cf9f9",
+    "sha256_decoded_payload": "ac1fab406fd9ff3c21a4ec286f45321851a540c7205ee52ddaff28057c4cf9f9",
+    "sha256_wasm": "ac1fab406fd9ff3c21a4ec286f45321851a540c7205ee52ddaff28057c4cf9f9",
+    "sha256_decoded_wasm": "ac1fab406fd9ff3c21a4ec286f45321851a540c7205ee52ddaff28057c4cf9f9",
+    "roundtrip_ok": true,
+    "node_exec": {
+      "mode": "qrvm",
+      "p0_crc": "CAB4B022",
+      "p1_crc": "48A83DFA",
+      "p2_crc": "BBCD9335"
+    }
+  }
+]

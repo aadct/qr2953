@@ -1,0 +1,101 @@
+namespace vm_only
+
+// Same 20-opcode deterministic 32-bit stack VM as qrvm, exposed as a single @export
+// to measure Blood's minimal raw-QR v40-L (2,953 B) fit without extra slice-export firewalls.
+
+@overflow(wrap)
+@export("vm_exec")
+pub fn vm_exec(code: [u8], x: u32, y: u32, t: u32, max_steps: u32) -> u32 {
+    let stack: [u32; 32] = [0; 32]
+    let regs: [u32; 4] = [x, y, t, 64]
+    let sp: u64 = 0
+    let pc: u64 = 0
+    let steps: u32 = 0
+    let n = code.len()
+    while steps < max_steps && pc < n {
+        let op = code[pc]
+        pc = pc + 1
+        steps = steps + 1
+        match op {
+            0x00 => { break }
+            0x01 => {
+                if pc >= n || sp >= 32 { return 0 }
+                stack[sp] = code[pc].to_u32()
+                sp = sp + 1
+                pc = pc + 1
+            }
+            0x02 => {
+                if sp == 0 || sp >= 32 { return 0 }
+                stack[sp] = stack[sp - 1]
+                sp = sp + 1
+            }
+            0x03 => {
+                if sp < 2 { return 0 }
+                let tmp = stack[sp - 1]
+                stack[sp - 1] = stack[sp - 2]
+                stack[sp - 2] = tmp
+            }
+            0x04 => {
+                if pc >= n || sp >= 32 { return 0 }
+                stack[sp] = regs[(code[pc] & 3).to_u64()]
+                sp = sp + 1
+                pc = pc + 1
+            }
+            0x05 => {
+                if pc >= n || sp == 0 { return 0 }
+                sp = sp - 1
+                regs[(code[pc] & 3).to_u64()] = stack[sp]
+                pc = pc + 1
+            }
+            0x0F => {
+                if pc >= n || sp == 0 { return 0 }
+                let tgt = code[pc].to_u64()
+                pc = pc + 1
+                sp = sp - 1
+                if stack[sp] == 0 { pc = tgt }
+            }
+            0x12 => {
+                if sp == 0 { return 0 }
+                sp = sp - 1
+            }
+            0x13 => {
+                if pc >= n { return 0 }
+                pc = code[pc].to_u64()
+            }
+            _ => {
+                if op < 0x06 || op > 0x11 || sp < 2 { return 0 }
+                let b = stack[sp - 1]
+                let a = stack[sp - 2]
+                sp = sp - 1
+                let res: u32 = match op {
+                    0x06 => a + b,
+                    0x07 => a - b,
+                    0x08 => a * b,
+                    0x09 => a & b,
+                    0x0A => a | b,
+                    0x0B => a ^ b,
+                    0x0C => a << (b & 31),
+                    0x0D => a >> (b & 31),
+                    0x0E => if b == 0 { 0 } else { a % b },
+                    0x10 => if a < b { 1 } else { 0 },
+                    _ => if a == b { 1 } else { 0 },
+                }
+                stack[sp - 1] = res
+            }
+        }
+    }
+    if sp > 0 { stack[sp - 1] } else { 0 }
+}
+
+test "loop sum 1..5" {
+    let prog: [u8; 31] = [
+        0x01, 0x05, 0x05, 0x00,
+        0x01, 0x00, 0x05, 0x01,
+        0x04, 0x00, 0x0F, 28,
+        0x04, 0x01, 0x04, 0x00, 0x06, 0x05, 0x01,
+        0x04, 0x00, 0x01, 0x01, 0x07, 0x05, 0x00,
+        0x13, 8,
+        0x04, 0x01, 0x00
+    ]
+    assert vm_exec(prog, 0, 0, 0, 200) == 15
+}

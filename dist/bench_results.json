@@ -1,0 +1,730 @@
+{
+  "qr_v40_l_binary_limit": 2953,
+  "node_version": "v22.22.1",
+  "parity_verified": true,
+  "parity_reference": {
+    "preset_count": 3,
+    "preset_lens": [
+      24,
+      28,
+      49,
+      0
+    ],
+    "crc_vec": "CBF43926",
+    "presets": [
+      "040004020604010402070b010308040004010b01010d0b00",
+      "04000402060401040206090f19040004010b04020601020c0001ff00",
+      "040301010d0503040004030705000401040307050104000208040102080601030d040206040004010801040d0402070b00"
+    ],
+    "renders": [
+      {
+        "id": 0,
+        "f": 0,
+        "crc": "CAB4B022"
+      },
+      {
+        "id": 0,
+        "f": 7,
+        "crc": "69940B8F"
+      },
+      {
+        "id": 0,
+        "f": 31,
+        "crc": "437F016B"
+      },
+      {
+        "id": 1,
+        "f": 0,
+        "crc": "48A83DFA"
+      },
+      {
+        "id": 1,
+        "f": 7,
+        "crc": "D6143F56"
+      },
+      {
+        "id": 1,
+        "f": 31,
+        "crc": "4F82CF0F"
+      },
+      {
+        "id": 2,
+        "f": 0,
+        "crc": "BBCD9335"
+      },
+      {
+        "id": 2,
+        "f": 7,
+        "crc": "BBB81527"
+      },
+      {
+        "id": 2,
+        "f": 31,
+        "crc": "75A8EA08"
+      }
+    ],
+    "custom_crc": "2B4907E1",
+    "vm_exec_val": 36,
+    "mod_zero": 0,
+    "loop_sum_1_to_5": 15,
+    "inf_loop_budget": 0
+  },
+  "sizes": [
+    {
+      "name": "blood_qrvm_oz_flag",
+      "group": "qrvm_size",
+      "raw_bytes": 5096,
+      "oz_bytes": 4459,
+      "raw_gz9_bytes": 2595,
+      "oz_gz9_bytes": 2433,
+      "raw_br11_bytes": 2431,
+      "oz_br11_bytes": 2268,
+      "raw_fits_qr": false,
+      "oz_fits_qr": false,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": 1506,
+      "imports": 0,
+      "exports": 12,
+      "export_names": [
+        "memory",
+        "__wasm_call_ctors",
+        "blood_alloc",
+        "blood_free",
+        "__blood_last_trap_ptr",
+        "crc32",
+        "preset_copy",
+        "preset_count",
+        "preset_len",
+        "render_preset",
+        "render_vm",
+        "vm_exec"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "312edb0df2489507aaaef879880c9a73161916f97adbdd2580f5b11b36b4d9c7",
+      "sha256_oz": "456471dcdc80cd9a6dcddc7ffbc67de2f0e240059c977137677c2d2f8c278c22"
+    },
+    {
+      "name": "blood_qrvm_nosimd",
+      "group": "qrvm_size",
+      "raw_bytes": 5126,
+      "oz_bytes": 4487,
+      "raw_gz9_bytes": 2601,
+      "oz_gz9_bytes": 2435,
+      "raw_br11_bytes": 2435,
+      "oz_br11_bytes": 2271,
+      "raw_fits_qr": false,
+      "oz_fits_qr": false,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": 1534,
+      "imports": 0,
+      "exports": 12,
+      "export_names": [
+        "memory",
+        "__wasm_call_ctors",
+        "blood_alloc",
+        "blood_free",
+        "__blood_last_trap_ptr",
+        "crc32",
+        "preset_copy",
+        "preset_count",
+        "preset_len",
+        "render_preset",
+        "render_vm",
+        "vm_exec"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "c307c4a3b3a26b430fb47e60602cc56dc6b0b1efa2b0dfc1d2605abecec2aac8",
+      "sha256_oz": "f3520a20b925f56280c89a4a3cafaeabc37dcfd92a84d27d6314511fc68881e0"
+    },
+    {
+      "name": "rust_qrvm_z",
+      "group": "qrvm_size",
+      "raw_bytes": 2071,
+      "oz_bytes": 1797,
+      "raw_gz9_bytes": 1132,
+      "oz_gz9_bytes": 1051,
+      "raw_br11_bytes": 1072,
+      "oz_br11_bytes": 995,
+      "raw_fits_qr": true,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -1156,
+      "imports": 0,
+      "exports": 9,
+      "export_names": [
+        "memory",
+        "crc32",
+        "preset_copy",
+        "preset_count",
+        "preset_len",
+        "render_preset",
+        "render_vm",
+        "scratch_ptr",
+        "vm_exec"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "a834562ef3c1c0191e5cb18ac2302f0c27669464773dfaf7720f751a238c11d4",
+      "sha256_oz": "a4379b161b5ede76350149b6d0b2e98ab39a73bba221a2b252432dacc5decd42"
+    },
+    {
+      "name": "zig_qrvm_small",
+      "group": "qrvm_size",
+      "raw_bytes": 1850,
+      "oz_bytes": 1678,
+      "raw_gz9_bytes": 1016,
+      "oz_gz9_bytes": 959,
+      "raw_br11_bytes": 950,
+      "oz_br11_bytes": 908,
+      "raw_fits_qr": true,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -1275,
+      "imports": 0,
+      "exports": 10,
+      "export_names": [
+        "memory",
+        "__stack_pointer",
+        "render_preset",
+        "render_vm",
+        "vm_exec",
+        "crc32",
+        "preset_copy",
+        "preset_len",
+        "preset_count",
+        "scratch_ptr"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "64096bc43cfc4aa8a0319a78f75314579589a1cc795c3f6bd6c10d58f5060122",
+      "sha256_oz": "ac1fab406fd9ff3c21a4ec286f45321851a540c7205ee52ddaff28057c4cf9f9"
+    },
+    {
+      "name": "blood_qrvm_fast",
+      "group": "qrvm_speed",
+      "raw_bytes": 6006,
+      "oz_bytes": 5377,
+      "raw_gz9_bytes": 2900,
+      "oz_gz9_bytes": 2722,
+      "raw_br11_bytes": 2646,
+      "oz_br11_bytes": 2470,
+      "raw_fits_qr": false,
+      "oz_fits_qr": false,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": 2424,
+      "imports": 0,
+      "exports": 12,
+      "export_names": [
+        "memory",
+        "__wasm_call_ctors",
+        "blood_alloc",
+        "blood_free",
+        "__blood_last_trap_ptr",
+        "crc32",
+        "preset_copy",
+        "preset_count",
+        "preset_len",
+        "render_preset",
+        "render_vm",
+        "vm_exec"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "cd637f9247b3577e2dc37db790c808921f2ba4d20d42505aefc1eb376572829f",
+      "sha256_oz": "ff70433750a8d5d9dd63e568401b269bddee7b894ce37945e40363eb79383734"
+    },
+    {
+      "name": "rust_qrvm_fast",
+      "group": "qrvm_speed",
+      "raw_bytes": 2326,
+      "oz_bytes": 2109,
+      "raw_gz9_bytes": 1201,
+      "oz_gz9_bytes": 1131,
+      "raw_br11_bytes": 1122,
+      "oz_br11_bytes": 1069,
+      "raw_fits_qr": true,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -844,
+      "imports": 0,
+      "exports": 9,
+      "export_names": [
+        "memory",
+        "crc32",
+        "preset_copy",
+        "preset_count",
+        "preset_len",
+        "render_preset",
+        "render_vm",
+        "scratch_ptr",
+        "vm_exec"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "391797fd8bde9ec136c29765e98f5d63025e7f7199bf7f164d0dddd9675464e8",
+      "sha256_oz": "04d531a263bdd9957cc8d61dc6aafc28251791a74de33f89d9a28483dc7da73f"
+    },
+    {
+      "name": "zig_qrvm_fast",
+      "group": "qrvm_speed",
+      "raw_bytes": 12627,
+      "oz_bytes": 10996,
+      "raw_gz9_bytes": 6357,
+      "oz_gz9_bytes": 5126,
+      "raw_br11_bytes": 5736,
+      "oz_br11_bytes": 4619,
+      "raw_fits_qr": false,
+      "oz_fits_qr": false,
+      "oz_gz9_fits_qr": false,
+      "oz_br11_fits_qr": false,
+      "oz_delta_vs_qr": 8043,
+      "imports": 0,
+      "exports": 10,
+      "export_names": [
+        "memory",
+        "__stack_pointer",
+        "render_preset",
+        "render_vm",
+        "vm_exec",
+        "crc32",
+        "preset_copy",
+        "preset_len",
+        "preset_count",
+        "scratch_ptr"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "fa4981335cfedd034c989bf3f915cfec77cfebdc7165c5b3f6dc1aa5c9d3f3c1",
+      "sha256_oz": "36792255efc3266d0fc655262fbe03fb81c75baf928493691bf4ea37df684a1c"
+    },
+    {
+      "name": "blood_vm_only",
+      "group": "vm_only",
+      "raw_bytes": 2934,
+      "oz_bytes": 2621,
+      "raw_gz9_bytes": 1594,
+      "oz_gz9_bytes": 1469,
+      "raw_br11_bytes": 1500,
+      "oz_br11_bytes": 1414,
+      "raw_fits_qr": true,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -332,
+      "imports": 0,
+      "exports": 6,
+      "export_names": [
+        "memory",
+        "__wasm_call_ctors",
+        "blood_alloc",
+        "blood_free",
+        "__blood_last_trap_ptr",
+        "vm_exec"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "56121d903aa2f945e42502f2b37d9d01041a7465c5ba338dff0e24c4c787fbb8",
+      "sha256_oz": "3fefa3b65da22fe15c4c860369bd9f286eb73cb1fe506e2aba79acf59840e252"
+    },
+    {
+      "name": "rust_vm_only",
+      "group": "vm_only",
+      "raw_bytes": 1034,
+      "oz_bytes": 915,
+      "raw_gz9_bytes": 575,
+      "oz_gz9_bytes": 533,
+      "raw_br11_bytes": 545,
+      "oz_br11_bytes": 512,
+      "raw_fits_qr": true,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -2038,
+      "imports": 0,
+      "exports": 3,
+      "export_names": [
+        "memory",
+        "scratch_ptr",
+        "vm_exec"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "3759bb4ddf16dc3b87f91e4d8d04f0fdec9d8ab6faeb217f52c4dd09cf53fc92",
+      "sha256_oz": "0a34344cdf01ce1ce4d37adb6144c0a8b0a74bdae4b48530cd83a4720e91380c"
+    },
+    {
+      "name": "zig_vm_only",
+      "group": "vm_only",
+      "raw_bytes": 929,
+      "oz_bytes": 872,
+      "raw_gz9_bytes": 523,
+      "oz_gz9_bytes": 500,
+      "raw_br11_bytes": 487,
+      "oz_br11_bytes": 479,
+      "raw_fits_qr": true,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -2081,
+      "imports": 0,
+      "exports": 4,
+      "export_names": [
+        "memory",
+        "__stack_pointer",
+        "vm_exec",
+        "scratch_ptr"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "d64d54920426f121e95e7a3d98720cea3d47ecb457df3ea6625b3688cbd18b94",
+      "sha256_oz": "09e3f898934776445809aa2ec793b333d4bdfc8f7849d723a0728b90ed9d9ac4"
+    },
+    {
+      "name": "blood_floor",
+      "group": "floor",
+      "raw_bytes": 1853,
+      "oz_bytes": 1616,
+      "raw_gz9_bytes": 1113,
+      "oz_gz9_bytes": 1002,
+      "raw_br11_bytes": 1079,
+      "oz_br11_bytes": 960,
+      "raw_fits_qr": true,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -1337,
+      "imports": 0,
+      "exports": 6,
+      "export_names": [
+        "memory",
+        "__wasm_call_ctors",
+        "blood_alloc",
+        "blood_free",
+        "__blood_last_trap_ptr",
+        "add_one"
+      ],
+      "mem_pages_init": 17,
+      "sha256_raw": "e5d7ac5bf9f10ea492f3ed9eef09e0ac5189fcd71fee96ec38bdd0f843abc73e",
+      "sha256_oz": "f9c81bccbf09ad27c665ddd9d1e2aa13e00e2787c2af24e6025e30ad86a77828"
+    },
+    {
+      "name": "rust_floor",
+      "group": "floor",
+      "raw_bytes": 58,
+      "oz_bytes": 58,
+      "raw_gz9_bytes": 78,
+      "oz_gz9_bytes": 78,
+      "raw_br11_bytes": 60,
+      "oz_br11_bytes": 60,
+      "raw_fits_qr": true,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -2895,
+      "imports": 0,
+      "exports": 2,
+      "export_names": [
+        "memory",
+        "add_one"
+      ],
+      "mem_pages_init": 16,
+      "sha256_raw": "e2acd0c3b77fd6e090ebefcc83e10fd9618765f135fda11d04a224a21e2dbfcb",
+      "sha256_oz": "e2acd0c3b77fd6e090ebefcc83e10fd9618765f135fda11d04a224a21e2dbfcb"
+    },
+    {
+      "name": "zig_floor",
+      "group": "floor",
+      "raw_bytes": 94,
+      "oz_bytes": 87,
+      "raw_gz9_bytes": 106,
+      "oz_gz9_bytes": 103,
+      "raw_br11_bytes": 81,
+      "oz_br11_bytes": 77,
+      "raw_fits_qr": true,
+      "oz_fits_qr": true,
+      "oz_gz9_fits_qr": true,
+      "oz_br11_fits_qr": true,
+      "oz_delta_vs_qr": -2866,
+      "imports": 0,
+      "exports": 3,
+      "export_names": [
+        "memory",
+        "__stack_pointer",
+        "add_one"
+      ],
+      "mem_pages_init": 16,
+      "sha256_raw": "6f624e7f3b9540835de7f25a254fa255c342944dee880a8dd6dafd5d021d9fb0",
+      "sha256_oz": "ef1377e6a4609ebff7b8672a2b2862792ac8bd84444a2381ebedf252d6452b5e"
+    }
+  ],
+  "speed_qrvm": {
+    "blood_z": {
+      "preset0_16f": {
+        "median_ms": 4.611,
+        "p25_ms": 4.36,
+        "p75_ms": 5.351,
+        "min_ms": 4.275,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset1_16f": {
+        "median_ms": 4.52,
+        "p25_ms": 4.415,
+        "p75_ms": 4.697,
+        "min_ms": 4.201,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset2_16f": {
+        "median_ms": 7.147,
+        "p25_ms": 6.891,
+        "p75_ms": 7.711,
+        "min_ms": 6.564,
+        "samples": 25,
+        "sink": 0
+      },
+      "crc32_4k_x200": {
+        "median_ms": 7.424,
+        "p25_ms": 7.385,
+        "p75_ms": 7.477,
+        "min_ms": 7.307,
+        "samples": 25,
+        "sink": 0
+      }
+    },
+    "blood_z_raw": {
+      "preset0_16f": {
+        "median_ms": 4.251,
+        "p25_ms": 4.172,
+        "p75_ms": 4.344,
+        "min_ms": 4.063,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset1_16f": {
+        "median_ms": 4.095,
+        "p25_ms": 3.975,
+        "p75_ms": 4.158,
+        "min_ms": 3.823,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset2_16f": {
+        "median_ms": 6.384,
+        "p25_ms": 6.292,
+        "p75_ms": 6.521,
+        "min_ms": 6.251,
+        "samples": 25,
+        "sink": 0
+      },
+      "crc32_4k_x200": {
+        "median_ms": 7.329,
+        "p25_ms": 7.32,
+        "p75_ms": 7.366,
+        "min_ms": 7.281,
+        "samples": 25,
+        "sink": 0
+      }
+    },
+    "rust_z": {
+      "preset0_16f": {
+        "median_ms": 3.506,
+        "p25_ms": 3.44,
+        "p75_ms": 3.607,
+        "min_ms": 3.328,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset1_16f": {
+        "median_ms": 3.213,
+        "p25_ms": 3.119,
+        "p75_ms": 3.343,
+        "min_ms": 3.076,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset2_16f": {
+        "median_ms": 5.412,
+        "p25_ms": 5.314,
+        "p75_ms": 5.562,
+        "min_ms": 5.276,
+        "samples": 25,
+        "sink": 0
+      },
+      "crc32_4k_x200": {
+        "median_ms": 7.35,
+        "p25_ms": 7.317,
+        "p75_ms": 7.378,
+        "min_ms": 7.29,
+        "samples": 25,
+        "sink": 0
+      }
+    },
+    "zig_small": {
+      "preset0_16f": {
+        "median_ms": 3.355,
+        "p25_ms": 3.331,
+        "p75_ms": 3.449,
+        "min_ms": 3.244,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset1_16f": {
+        "median_ms": 3.072,
+        "p25_ms": 3.019,
+        "p75_ms": 3.113,
+        "min_ms": 2.977,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset2_16f": {
+        "median_ms": 5.531,
+        "p25_ms": 5.438,
+        "p75_ms": 5.647,
+        "min_ms": 5.279,
+        "samples": 25,
+        "sink": 0
+      },
+      "crc32_4k_x200": {
+        "median_ms": 7.4,
+        "p25_ms": 7.352,
+        "p75_ms": 7.451,
+        "min_ms": 7.296,
+        "samples": 25,
+        "sink": 0
+      }
+    },
+    "blood_fast_raw": {
+      "preset0_16f": {
+        "median_ms": 2.807,
+        "p25_ms": 2.75,
+        "p75_ms": 2.874,
+        "min_ms": 2.718,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset1_16f": {
+        "median_ms": 2.69,
+        "p25_ms": 2.672,
+        "p75_ms": 2.706,
+        "min_ms": 2.591,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset2_16f": {
+        "median_ms": 5.037,
+        "p25_ms": 4.992,
+        "p75_ms": 5.12,
+        "min_ms": 4.919,
+        "samples": 25,
+        "sink": 0
+      },
+      "crc32_4k_x200": {
+        "median_ms": 3.117,
+        "p25_ms": 3.096,
+        "p75_ms": 3.172,
+        "min_ms": 3.073,
+        "samples": 25,
+        "sink": 0
+      }
+    },
+    "rust_fast_raw": {
+      "preset0_16f": {
+        "median_ms": 2.79,
+        "p25_ms": 2.711,
+        "p75_ms": 2.883,
+        "min_ms": 2.613,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset1_16f": {
+        "median_ms": 2.818,
+        "p25_ms": 2.738,
+        "p75_ms": 2.909,
+        "min_ms": 2.633,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset2_16f": {
+        "median_ms": 5.081,
+        "p25_ms": 4.986,
+        "p75_ms": 5.126,
+        "min_ms": 4.834,
+        "samples": 25,
+        "sink": 0
+      },
+      "crc32_4k_x200": {
+        "median_ms": 3.11,
+        "p25_ms": 3.075,
+        "p75_ms": 3.128,
+        "min_ms": 3.028,
+        "samples": 25,
+        "sink": 0
+      }
+    },
+    "zig_fast_raw": {
+      "preset0_16f": {
+        "median_ms": 2.744,
+        "p25_ms": 2.686,
+        "p75_ms": 2.852,
+        "min_ms": 2.634,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset1_16f": {
+        "median_ms": 2.669,
+        "p25_ms": 2.648,
+        "p75_ms": 3.421,
+        "min_ms": 2.528,
+        "samples": 25,
+        "sink": 0
+      },
+      "preset2_16f": {
+        "median_ms": 5.568,
+        "p25_ms": 5.537,
+        "p75_ms": 5.634,
+        "min_ms": 5.478,
+        "samples": 25,
+        "sink": 0
+      },
+      "crc32_4k_x200": {
+        "median_ms": 3.104,
+        "p25_ms": 3.085,
+        "p75_ms": 3.136,
+        "min_ms": 3.069,
+        "samples": 25,
+        "sink": 0
+      }
+    }
+  },
+  "speed_vm_only": {
+    "blood_vm_only": {
+      "preset2_4f_js_loop": {
+        "median_ms": 1.438,
+        "p25_ms": 1.394,
+        "p75_ms": 1.493,
+        "min_ms": 1.378,
+        "samples": 25,
+        "sink": 0
+      }
+    },
+    "rust_vm_only": {
+      "preset2_4f_js_loop": {
+        "median_ms": 1.324,
+        "p25_ms": 1.29,
+        "p75_ms": 1.376,
+        "min_ms": 1.246,
+        "samples": 25,
+        "sink": 0
+      }
+    },
+    "zig_vm_only": {
+      "preset2_4f_js_loop": {
+        "median_ms": 1.431,
+        "p25_ms": 1.391,
+        "p75_ms": 1.552,
+        "min_ms": 1.324,
+        "samples": 25,
+        "sink": 0
+      }
+    }
+  }
+}

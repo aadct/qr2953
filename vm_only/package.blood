@@ -1,0 +1,6 @@
+Package {
+    name: "vm_only"
+    ffi: Ffi {
+        symbols: ["vm_exec"]
+    }
+}

@@ -1,0 +1,229 @@
+namespace qrvm
+
+// 20-opcode deterministic 32-bit stack VM (QRVM v1)
+// 0x00 HALT        0x08 MUL         0x10 LT
+// 0x01 PUSH u8     0x09 AND         0x11 EQ
+// 0x02 DUP         0x0A OR          0x12 DROP
+// 0x03 SWAP        0x0B XOR         0x13 JMP u8
+// 0x04 LOAD r      0x0C SHL
+// 0x05 STORE r     0x0D SHR
+// 0x06 ADD         0x0E MOD (safe)
+// 0x07 SUB         0x0F JZ u8
+
+// Preset 0 (24 B): Munching interference
+// (((x + t) ^ (y - t)) * 3) ^ ((x ^ y) >> 1)
+const PRESET_0: [u8; 24] = [
+    0x04, 0x00, 0x04, 0x02, 0x06,
+    0x04, 0x01, 0x04, 0x02, 0x07,
+    0x0B, 0x01, 0x03, 0x08,
+    0x04, 0x00, 0x04, 0x01, 0x0B, 0x01, 0x01, 0x0D,
+    0x0B, 0x00
+]
+
+// Preset 1 (28 B): Sierpinski scroll
+// if ((x + t) & (y + t)) == 0 { 255 } else { ((x ^ y) + t) << 2 }
+const PRESET_1: [u8; 28] = [
+    0x04, 0x00, 0x04, 0x02, 0x06,
+    0x04, 0x01, 0x04, 0x02, 0x06,
+    0x09, 0x0F, 0x19,
+    0x04, 0x00, 0x04, 0x01, 0x0B, 0x04, 0x02, 0x06, 0x01, 0x02, 0x0C,
+    0x00,
+    0x01, 0xFF, 0x00
+]
+
+// Preset 2 (49 B): Moire plasma
+// s2 = size >> 1; dx = x - s2; dy = y - s2;
+// (((dx*dx + dy*dy) >> 3) + t) ^ (((dx*dy) >> 4) - t)
+const PRESET_2: [u8; 49] = [
+    0x04, 0x03, 0x01, 0x01, 0x0D, 0x05, 0x03,
+    0x04, 0x00, 0x04, 0x03, 0x07, 0x05, 0x00,
+    0x04, 0x01, 0x04, 0x03, 0x07, 0x05, 0x01,
+    0x04, 0x00, 0x02, 0x08,
+    0x04, 0x01, 0x02, 0x08,
+    0x06, 0x01, 0x03, 0x0D, 0x04, 0x02, 0x06,
+    0x04, 0x00, 0x04, 0x01, 0x08, 0x01, 0x04, 0x0D, 0x04, 0x02, 0x07,
+    0x0B, 0x00
+]
+
+const DEFAULT_MAX_STEPS: u32 = 128
+
+@export("preset_count")
+pub fn preset_count() -> u32 {
+    3
+}
+
+@export("preset_len")
+pub fn preset_len(id: u32) -> u32 {
+    match id {
+        0 => 24,
+        1 => 28,
+        2 => 49,
+        _ => 0,
+    }
+}
+
+priv fn copy_slice(src: [u8], mut out: [u8]) -> u32 {
+    let n = src.len()
+    if out.len() < n { return 0 }
+    for i in 0..n {
+        out[i] = src[i]
+    }
+    n.to_u32()
+}
+
+@export("preset_copy")
+pub fn preset_copy(id: u32, mut out: [u8]) -> u32 {
+    match id {
+        0 => copy_slice(PRESET_0, mut out),
+        1 => copy_slice(PRESET_1, mut out),
+        2 => copy_slice(PRESET_2, mut out),
+        _ => 0,
+    }
+}
+
+@overflow(wrap)
+@export("crc32")
+pub fn crc32(data: [u8]) -> u32 {
+    let crc: u32 = 0xFFFFFFFF
+    let n = data.len()
+    for i in 0..n {
+        crc = crc ^ data[i].to_u32()
+        for _bit in 0..8u32 {
+            let mask: u32 = 0 - (crc & 1)
+            crc = (crc >> 1) ^ (0xEDB88320 & mask)
+        }
+    }
+    crc ^ 0xFFFFFFFF
+}
+
+@overflow(wrap)
+priv fn eval_inner(code: [u8], x: u32, y: u32, t: u32, size: u32, max_steps: u32) -> u32 {
+    let stack: [u32; 32] = [0; 32]
+    let regs: [u32; 4] = [x, y, t, size]
+    let sp: u64 = 0
+    let pc: u64 = 0
+    let steps: u32 = 0
+    let n = code.len()
+    while steps < max_steps && pc < n {
+        let op = code[pc]
+        pc = pc + 1
+        steps = steps + 1
+        match op {
+            0x00 => { break }
+            0x01 => {
+                if pc >= n || sp >= 32 { return 0 }
+                stack[sp] = code[pc].to_u32()
+                sp = sp + 1
+                pc = pc + 1
+            }
+            0x02 => {
+                if sp == 0 || sp >= 32 { return 0 }
+                stack[sp] = stack[sp - 1]
+                sp = sp + 1
+            }
+            0x03 => {
+                if sp < 2 { return 0 }
+                let tmp = stack[sp - 1]
+                stack[sp - 1] = stack[sp - 2]
+                stack[sp - 2] = tmp
+            }
+            0x04 => {
+                if pc >= n || sp >= 32 { return 0 }
+                let r = (code[pc] & 3).to_u64()
+                stack[sp] = regs[r]
+                sp = sp + 1
+                pc = pc + 1
+            }
+            0x05 => {
+                if pc >= n || sp == 0 { return 0 }
+                let r = (code[pc] & 3).to_u64()
+                sp = sp - 1
+                regs[r] = stack[sp]
+                pc = pc + 1
+            }
+            0x0F => {
+                if pc >= n || sp == 0 { return 0 }
+                let target = code[pc].to_u64()
+                pc = pc + 1
+                sp = sp - 1
+                if stack[sp] == 0 {
+                    pc = target
+                }
+            }
+            0x12 => {
+                if sp == 0 { return 0 }
+                sp = sp - 1
+            }
+            0x13 => {
+                if pc >= n { return 0 }
+                pc = code[pc].to_u64()
+            }
+            _ => {
+                if op < 0x06 || op > 0x11 || sp < 2 { return 0 }
+                let b = stack[sp - 1]
+                let a = stack[sp - 2]
+                sp = sp - 1
+                let res: u32 = match op {
+                    0x06 => a + b,
+                    0x07 => a - b,
+                    0x08 => a * b,
+                    0x09 => a & b,
+                    0x0A => a | b,
+                    0x0B => a ^ b,
+                    0x0C => a << (b & 31),
+                    0x0D => a >> (b & 31),
+                    0x0E => if b == 0 { 0 } else { a % b },
+                    0x10 => if a < b { 1 } else { 0 },
+                    _ => if a == b { 1 } else { 0 },
+                }
+                stack[sp - 1] = res
+            }
+        }
+    }
+    if sp > 0 { stack[sp - 1] } else { 0 }
+}
+
+@export("vm_exec")
+pub fn vm_exec(code: [u8], x: u32, y: u32, t: u32, max_steps: u32) -> u32 {
+    eval_inner(code, x, y, t, 64, max_steps)
+}
+
+@overflow(wrap)
+@export("render_vm")
+pub fn render_vm(code: [u8], frame: u32, size: u32, max_steps: u32, mut out: [u8]) -> u32 {
+    let s = size.to_u64()
+    if s == 0 || s > 256 || out.len() < s * s { return 0 }
+    let idx: u64 = 0
+    for y in 0..size {
+        for x in 0..size {
+            let v = eval_inner(code, x, y, frame, size, max_steps)
+            out[idx] = (v & 0xFF).to_u8()
+            idx = idx + 1
+        }
+    }
+    crc32(out[0..(s * s)])
+}
+
+@export("render_preset")
+pub fn render_preset(id: u32, frame: u32, size: u32, mut out: [u8]) -> u32 {
+    match id {
+        0 => render_vm(PRESET_0, frame, size, DEFAULT_MAX_STEPS, mut out),
+        1 => render_vm(PRESET_1, frame, size, DEFAULT_MAX_STEPS, mut out),
+        2 => render_vm(PRESET_2, frame, size, DEFAULT_MAX_STEPS, mut out),
+        _ => 0,
+    }
+}
+
+test "crc32 check vector" {
+    let msg: [u8; 9] = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
+    assert crc32(msg) == 0xCBF43926
+}
+
+test "presets deterministic" {
+    let buf: [u8; 64] = [0; 64]
+    let c0 = render_preset(0, 0, 8, mut buf)
+    let c1 = render_preset(1, 0, 8, mut buf)
+    let c2 = render_preset(2, 0, 8, mut buf)
+    assert c0 != 0 && c1 != 0 && c2 != 0
+    assert c0 != c1 && c1 != c2
+}

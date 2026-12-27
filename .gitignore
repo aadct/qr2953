@@ -1,0 +1,8 @@
+.venv/
+rust/target/
+rust/target_fast/
+vm_only/rust/target/
+.blood/
+__pycache__/
+*.pyc
+dist/bench_chart.html

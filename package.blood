@@ -1,0 +1,14 @@
+Package {
+    name: "qrvm"
+    ffi: Ffi {
+        symbols: [
+            "preset_count",
+            "preset_len",
+            "preset_copy",
+            "crc32",
+            "vm_exec",
+            "render_preset",
+            "render_vm"
+        ]
+    }
+}
